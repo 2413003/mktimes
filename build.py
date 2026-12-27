@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 NAME = "MK Times"
 SITE_URL = "https://mktimes.co.uk"
 DESCRIPTION = "Milton Keynes news, every morning."
-EMAIL = ""  # shown on the About page and under each story, for mistakes; hidden while empty
+EMAIL = "news@mktimes.co.uk"  # shown on the About page and under each story, for mistakes; hidden while empty
 # In menu order. A section joins the menu, and gets its page, with its first story.
 SECTIONS = {"city": "City", "travel": "Travel", "business": "Business", "health": "Health",
             "schools": "Schools", "sport": "Sport", "whats-on": "What’s On"}
@@ -221,7 +221,7 @@ def story(a, stories, live):
     if a.get("updated"):
         u = dt.datetime.fromisoformat(a["updated"]).astimezone(LONDON)
         updated = f', updated {u.day} {u:%B}'
-    mistake = f' <a href="mailto:{EMAIL}?subject={urllib.parse.quote(a["title"])}">Report a mistake</a>' if EMAIL else ""
+    mistake = f' &middot; <a href="mailto:{EMAIL}?subject={urllib.parse.quote(a["title"])}">Report a mistake</a>' if EMAIL else ""
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"], "description": a["summary"],
           "datePublished": a["dt"].isoformat(), "dateModified": (a.get("updated") or a["dt"].isoformat()), "image": [image],
           "author": {"@type": "Organization", "name": NAME, "url": SITE_URL + "/about"},
