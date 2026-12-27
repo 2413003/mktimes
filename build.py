@@ -33,6 +33,8 @@ LONDON = ZoneInfo("Europe/London")
 NOW = dt.datetime.now(dt.timezone.utc)
 VERSION = hashlib.md5(b"".join((ROOT / "assets" / n).read_bytes() for n in ("site.css", "site.js"))).hexdigest()[:8]
 TODAY = f"<time class=\"today\">{NOW.astimezone(LONDON):%A} {NOW.astimezone(LONDON).day} {NOW.astimezone(LONDON):%B %Y}</time>"  # site.js keeps it right
+HOST = urllib.parse.urlsplit(SITE_URL).hostname
+SECURE = f'<script>if(location.protocol=="http:"&&location.hostname=="{HOST}")location.replace("https"+location.href.slice(4))</script>'  # visitors always get the secure site
 esc = html.escape
 
 
@@ -132,6 +134,7 @@ def layout(path, title, desc, body, live, image=None, kind="website", head="", p
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="{url}">
+{SECURE}
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="{kind}">
