@@ -24,6 +24,7 @@ SECTIONS = {"city": "City", "travel": "Travel", "business": "Business", "health"
             "schools": "Schools", "sport": "Sport", "whats-on": "What’s On"}
 HOME_MAX = 45  # stories on the front page; older ones stay in their sections and under All stories
 INDEXNOW_KEY = "f9d60d12087234c73e68749be3ca5fc0"  # public by design: proves to search engines that this site sent the notice
+GOOGLE_KEY = "googlecacbf2e418a5f2d7"  # its page proves to Google Search Console who owns the site: keep it
 WEBSUB_HUB = "https://pubsubhubbub.appspot.com/"  # tells feed readers at once that feed.xml has changed
 LICENCES = {"CC0": "publicdomain/zero/1.0/", "Public domain": "publicdomain/mark/1.0/",
             **{f"CC BY {v}": f"licenses/by/{v}/" for v in ("2.0", "2.5", "3.0", "4.0")},
@@ -304,7 +305,7 @@ def main():
                               head='<meta name="robots" content="noindex">\n', p=SITE_URL + "/"),
            "feed.xml": feed(stories), "sitemap.xml": sitemap(stories, live), "news-sitemap.xml": news_sitemap(stories),
            "robots.txt": f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\nSitemap: {SITE_URL}/news-sitemap.xml\n",
-           f"{INDEXNOW_KEY}.txt": INDEXNOW_KEY}
+           f"{INDEXNOW_KEY}.txt": INDEXNOW_KEY, f"{GOOGLE_KEY}.html": f"google-site-verification: {GOOGLE_KEY}.html"}
     for key in live:
         out[f"{key}/index.html"] = listing(f"{key}/", SECTIONS[key], [a for a in stories if a["section"] == key], live,
                                            f"{SECTIONS[key]} news from Milton Keynes.")
