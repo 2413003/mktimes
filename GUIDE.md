@@ -8,7 +8,7 @@ For Claude, who researches, writes and publishes the stories each morning. READM
 
 ## 1. See what is there
 
-`python3 -B tools/leads.py` prints what was published lately, the diary (`content/diary.md`) and what local organisations have just announced. If three stories are already dated today, stop.
+`python3 -B tools/leads.py` prints what was published lately, the diary (`content/diary.md`) and what local organisations have just announced. If it says this morning's stories are out, stop.
 
 Then search the web, newest first, in extended mode: "Milton Keynes" with news, council, roads, trains, buses, planning, opening, closing, hospital, schools, jobs, MK Dons, this weekend; then Bletchley, Wolverton, Newport Pagnell, Stony Stratford, Olney and Woburn Sands. Good places to end up:
 
@@ -28,9 +28,9 @@ How to read them:
 
 ## 2. Choose
 
-Pick what a reader would thank you for. Best of all: something opens, closes, starts, ends, gets cheaper or dearer, is decided, or has a date to act by.
+Pick what a reader would thank you for. Best of all: something opens, closes, starts, ends, gets cheaper or dearer, is decided, or has a date to act by. A good morning has one story to act on, one to know about and one to enjoy.
 
-- Something new since the last story on it, never the same news twice. A topic can come back within 14 days only if it has moved.
+- Something new since the last story on it, never the same news twice. A topic can come back within 14 days only if it has moved. When a date in the diary arrives, say what happened.
 - Three different sections in a morning if you can, and at least five across a week.
 - At most one story a day that rests on a press release alone. Say what the release leaves out: the price, the date, who pays, what isn't decided.
 - Good news and useful news count as much as bad news.
@@ -77,7 +77,7 @@ sources: https://… https://…
 ```
 
 - `section`: city, travel, business, health, schools, sport or whats-on. `label`: a place or topic, one to three words.
-- `date`: the real time now in London, never later. The newest story leads the front page, so date the most important one last, or give it `lead: yes`.
+- `date`: the real time now, from `date -u +%Y-%m-%dT%H:%M:00+00:00`, never later. The newest story leads the front page, so date the most important one last.
 - `until`: the last day the story is any use, if it has one. It leaves the front page after that.
 - `format` (news, guide, explainer, data, deal, result) and `theme` aren't shown. They stop the stories becoming the same.
 - `sources`: every address the facts came from.
@@ -114,6 +114,18 @@ A photo of the real place or thing, taken in Milton Keynes if possible. `python3
 
 If a tool is missing: `pip install --break-system-packages playwright pillow` (Chrome is at /usr/bin/google-chrome).
 
+If `check.py` says it added `CNAME`, the site has just got its own address: commit that file with the stories.
+
 ## Mistakes
 
 If a published story turns out to be wrong, put it right at once. Correct the text, add `updated:` with the time to the front matter, and end the story with one line: "Corrected on 28 December: the centre opens at 8am, not 9am." If something has changed since, update the story the same way or write a new one. Don't delete a story unless it could harm someone or break the law.
+
+## What earlier runs learned
+
+Read this first. If something here would have saved you time or a mistake, improve it: fifteen lines at most, newest first.
+
+- arrivabus.co.uk, mkuh.nhs.uk, thestreetlink.org.uk and Parliament's website open in the cloud browser, not from the shell. `leads.py` reads Parliament's answers another way.
+- Arriva's news page often has route changes that no newsroom has reported.
+- A council page can be taken down after a search has found it. Open every link you use.
+- MK Dons' ticket site stops automated browsers. Link to the club's or council's page about tickets instead.
+- Wikimedia makes shared addresses wait. `photo.py` waits by itself, and prints addresses to open in the cloud browser if it takes too long.

@@ -15,9 +15,11 @@ import sys
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NOW = dt.datetime.now(dt.timezone.utc)
+LONDON = ZoneInfo("Europe/London")
 # Only organisations' own news, from sites that let scripts read them. Never add another newsroom or mkdons.com.
 FEEDS = {
     "Council's development company (MKDP)": "https://mkdp.org.uk/feed/",
@@ -87,6 +89,9 @@ def published(days=14):
         a = {k: v for k in ("date", "section", "format", "title", "theme") if (v := (re.search(rf"^{k}: (.+)$", text, re.M) or [None, ""])[1])}
         if NOW - when(a["date"]) < dt.timedelta(days=days):
             rows.append(a)
+    out = [a for a in rows if (d := when(a["date"]).astimezone(LONDON)).date() == NOW.astimezone(LONDON).date() and d.hour >= 3]
+    if out:
+        print("STOP: this morning's stories are already out.\n")
     print(f"## Published in the past {days} days: {len(rows)}")
     for a in sorted(rows, key=lambda a: a["date"], reverse=True):
         print(f"  {a['date'][:10]} {a['section']:9} {a.get('format', ''):9} {a['title']} ({a.get('theme', '')})")
