@@ -33,7 +33,6 @@ NEEDED = ("title", "summary", "section", "label", "date", "photo", "photo_alt", 
 LONDON = ZoneInfo("Europe/London")
 NOW = dt.datetime.now(dt.timezone.utc)
 VERSION = hashlib.md5(b"".join((ROOT / "assets" / n).read_bytes() for n in ("site.css", "site.js"))).hexdigest()[:8]
-TODAY = f"<time class=\"today\">{NOW.astimezone(LONDON):%A} {NOW.astimezone(LONDON).day} {NOW.astimezone(LONDON):%B %Y}</time>"  # site.js keeps it right
 HOST = urllib.parse.urlsplit(SITE_URL).hostname
 SECURE = f'<script>if(location.protocol=="http:"&&location.hostname=="{HOST}")location.replace("https"+location.href.slice(4))</script>'  # visitors always get the secure site
 esc = html.escape
@@ -124,7 +123,6 @@ def nav(p, live, here):
 def layout(path, title, desc, body, live, image=None, kind="website", head="", p=None):
     p = "../" * path.count("/") if p is None else p
     url = f"{SITE_URL}/{path}"
-    date = TODAY if path == "" else ""
     foot = "".join(f'<a href="{p}{k}/">{esc(SECTIONS[k])}</a>' for k in live)
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -157,7 +155,7 @@ def layout(path, title, desc, body, live, image=None, kind="website", head="", p
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap">
 <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M4 8h16M4 16h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button>
-<a class="logo" href="{p or "./"}">{NAME}</a>{date}
+<a class="logo" href="{p or "./"}">{NAME}</a>
 <nav class="nav" id="nav" aria-label="Sections">{nav(p, live, path)}</nav>
 </div></header>
 <main id="main">
@@ -183,7 +181,7 @@ def home(stories, live):
     lead = next((a for a in shown[:12] if a.get("lead") == "yes"), shown[0])
     rest = [a for a in shown if a is not lead]
     top, rest = rest[:2], rest[2:]
-    out = (f'<div class="wrap top">{TODAY}' + card(lead, "", "lead", "h2", True, True)
+    out = ('<div class="wrap top">' + card(lead, "", "lead", "h2", True, True)
            + "".join(card(a, "", "big", "h2") for a in top) + "</div>\n")
     for key in dict.fromkeys(a["section"] for a in rest):  # the section with the newest story first
         mine = [a for a in rest if a["section"] == key]
@@ -225,7 +223,7 @@ def story(a, stories, live):
     if a.get("updated"):
         u = dt.datetime.fromisoformat(a["updated"]).astimezone(LONDON)
         updated = f', updated {u.day} {u:%B}'
-    mistake = f' &middot; <a href="mailto:{EMAIL}?subject={urllib.parse.quote(a["title"])}">Report a mistake</a>' if EMAIL else ""
+    mistake = f' <a href="mailto:{EMAIL}?subject={urllib.parse.quote(a["title"])}">Report a mistake</a>' if EMAIL else ""
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"], "description": a["summary"],
           "datePublished": a["dt"].isoformat(), "dateModified": (a.get("updated") or a["dt"].isoformat()), "image": [image],
           "author": {"@type": "Organization", "name": NAME, "url": SITE_URL + "/about"},
@@ -240,7 +238,7 @@ def story(a, stories, live):
 <figcaption>{esc(a["caption"])} <span>Photo: {credit(a)}</span></figcaption></figure>
 <div class="body">
 {a["body"]}
-<p class="note">Written with AI from the sources linked above. <a href="{p}about">How it works</a>{mistake}</p>
+<p class="note">Written with AI from the sources linked above.{mistake}</p>
 </div>
 </article>
 <section class="wrap band next"><h2 class="h">More stories</h2><div class="grid">{"".join(card(x, p, "row") for x in others)}</div></section>"""
@@ -255,15 +253,12 @@ def about(live):
     body = f"""<div class="wrap page">
 <h1>About</h1>
 <p class="big">MK Times is Milton Keynes news, kept short. New stories every morning.</p>
-<h2>How stories are made</h2>
-<p>AI researches, writes and publishes them automatically. It works from public sources, such as the council, Parliament, bus companies and local radio, and links to them so you can check anything that matters to you.</p>
-<p>Stories don’t name people accused of crimes, victims or children.</p>
 {contact}<h2>Photos</h2>
 <p>Photos come from Wikimedia Commons, credited under each one. They show the place or thing, not always on the day.</p>
 <h2>Privacy</h2>
 <p>This site has no cookies, adverts or tracking. It is hosted by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, which logs visitors’ IP addresses for security.</p>
 </div>"""
-    return layout("about", f"About | {NAME}", "What MK Times is and how its stories are made.", body, live)
+    return layout("about", f"About | {NAME}", "What MK Times is and how to report a mistake.", body, live)
 
 
 def feed(stories):

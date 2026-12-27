@@ -1,4 +1,4 @@
-// MK Times: the phone menu, today's date and the share button.
+// MK Times: the phone menu and the share button.
 {
   const mast = document.querySelector('.mast');
   const burger = document.querySelector('.burger');
@@ -10,9 +10,6 @@
   burger.addEventListener('click', () => menu(!mast.classList.contains('open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mast.classList.contains('open')) { menu(false); burger.focus(); } });
   document.addEventListener('click', e => { if (!mast.contains(e.target)) menu(false); });
-
-  const now = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
-  document.querySelectorAll('.today').forEach(t => { t.textContent = now.replace(',', ''); });
 
   // Phones open their own share sheet; elsewhere the link is copied
   document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
