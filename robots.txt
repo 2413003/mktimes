@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://mktimes.co.uk/sitemap.xml
+Sitemap: https://mktimes.co.uk/news-sitemap.xml
