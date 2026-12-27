@@ -19,7 +19,7 @@ Idris El Mizouni put the visitors ahead after 25 minutes. Callum Paterson levell
 
 "We can't always concede first and go on to win, although it did shock us into it," head coach Paul Warne [told the club](https://www.mkdons.com/news/2026/december/26/warne-on-boxing-day-win--).
 
-The Dons are eighth in [League One](https://www.bbc.co.uk/sport/football/league-one/table) with 31 points from 21 matches, one point behind Leicester City, who have played a match fewer. They were promoted from League Two in the spring.
+After Boxing Day the Dons were eighth in [League One](https://www.bbc.co.uk/sport/football/league-one/table) with 31 points from 21 matches, one point behind Leicester City, who had played a match fewer. They were promoted from League Two in the spring.
 
 Next is a trip to Plymouth Argyle on Tuesday 29 December.
 
