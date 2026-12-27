@@ -110,11 +110,9 @@ A photo of the real place or thing, taken in Milton Keynes if possible. `python3
 2. Read each story once more as someone who hopes to catch it out. Compare every fact and quotation with its source again.
 3. Update `content/diary.md`: add dates and ideas you came across, delete what is used or past.
 4. `git add -A`, commit as "Add stories: …" and `git -c push.negotiate=true push origin HEAD:main`. If the push is refused, fetch, put your changes on top of the new `main`, run the check again and push. Never force it.
-5. If https://mktimes.co.uk is up, open one new story there after a few minutes.
+5. The stories are live after about two minutes. Open the front page and each new story on https://mktimes.co.uk and check that the words and photo are there. If not, find out why and fix it.
 
 If a tool is missing: `pip install --break-system-packages playwright pillow` (Chrome is at /usr/bin/google-chrome).
-
-If `check.py` says it added `CNAME`, the site has just got its own address: commit that file with the stories.
 
 ## Mistakes
 

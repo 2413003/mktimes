@@ -10,7 +10,6 @@ import http.server
 import pathlib
 import re
 import shutil
-import socket
 import subprocess
 import sys
 import threading
@@ -130,18 +129,6 @@ def look(paths):
     return bad
 
 
-def domain():
-    """Take the site's own address once it points at GitHub Pages. Before that, a CNAME file would only break the site."""
-    host, cname = urllib.parse.urlsplit(build.SITE_URL).hostname, ROOT / "CNAME"
-    try:
-        points_here = set(socket.gethostbyname_ex(host)[2]) <= {f"185.199.{n}.153" for n in (108, 109, 110, 111)}
-    except OSError:
-        return
-    if points_here and not cname.exists():
-        cname.write_text(host + "\n")
-        print(f"{host} now points at GitHub Pages, so CNAME was added. Commit it with the stories.")
-
-
 def main():
     stories = build.load()
     today = build.NOW.astimezone(build.LONDON).date()
@@ -151,7 +138,6 @@ def main():
     bad = [f"{a['slug']}: {b}" for a in picked for b in read(a, stories)]
     dead, unsure = links(picked)
     bad += dead
-    domain()
     subprocess.run([sys.executable, "-B", str(ROOT / "build.py")], check=True)
     bad += look(["", *dict.fromkeys(f"{a['section']}/" for a in picked), *(a["path"] for a in picked)])
     print("\n".join(["Fix these:", *sorted(set(bad))]) if bad else f"All good: {len(picked)} stories checked.")
