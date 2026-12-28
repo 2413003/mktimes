@@ -24,6 +24,7 @@ SECTIONS = {"city": "City", "travel": "Travel", "business": "Business", "health"
             "schools": "Schools", "sport": "Sport", "whats-on": "What’s On"}
 HOME_MAX = 45  # stories on the front page; older ones stay in their sections and under All stories
 INDEXNOW_KEY = "f9d60d12087234c73e68749be3ca5fc0"  # public by design: proves to search engines that this site sent the notice
+ANALYTICS = "GTM-K8W2FW82"  # the Google tag of mktimes.co.uk in Google Analytics (G-CRBC60C7Y0); empty switches analytics off
 GOOGLE_KEY = "googlecacbf2e418a5f2d7"  # its page proves to Google Search Console who owns the site: keep it
 WEBSUB_HUB = "https://pubsubhubbub.appspot.com/"  # tells feed readers at once that feed.xml has changed
 LICENCES = {"CC0": "publicdomain/zero/1.0/", "Public domain": "publicdomain/mark/1.0/",
@@ -173,9 +174,9 @@ def layout(path, title, desc, body, live, image=None, kind="website", head="", p
 </main>
 <footer class="foot"><div class="wrap">
 <a class="logo" href="{p or "./"}">{NAME}</a>
-<nav aria-label="Footer">{foot}<a href="{p}news/">All stories</a><a href="{p}about">About</a></nav>
+<nav aria-label="Footer">{foot}<a href="{p}news/">All stories</a><a href="{p}about">About</a><a href="{p}about#privacy">Privacy</a></nav>
 </div></footer>
-<script src="{p}assets/site.js?v={VERSION}"></script>
+<script src="{p}assets/site.js?v={VERSION}" data-analytics="{ANALYTICS}"></script>
 </body>
 </html>
 """
@@ -258,6 +259,10 @@ def story(a, stories, live):
     return layout(a["path"], f"{a['title']} | {NAME}", a["summary"], body, live, image, "article", head)
 
 
+PRIVACY = """<p>Google Analytics counts visits and shows us which stories are read, so that we can improve the site. It uses cookies that last up to two years, and tells Google which pages you open, your type of device and your rough location. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this</a></p>
+<p>We don’t use it for adverts. <button class="link" type="button" data-switch hidden>Turn off analytics</button></p>""" if ANALYTICS else "<p>This site has no cookies, adverts or tracking.</p>"
+
+
 def about(live):
     contact = (f'<h2>Mistakes</h2>\n<p>Tell us at <a href="mailto:{EMAIL}">{EMAIL}</a> and we’ll put it right.</p>\n' if EMAIL else "")
     body = f"""<div class="wrap page">
@@ -265,8 +270,8 @@ def about(live):
 <p class="big">MK Times is Milton Keynes news, kept short. New stories every morning.</p>
 {contact}<h2>Photos</h2>
 <p>Photos come from Wikimedia Commons, credited under each one. They show the place or thing, not always on the day.</p>
-<h2>Privacy</h2>
-<p>This site has no cookies, adverts or tracking.</p>
+<h2 id="privacy">Privacy</h2>
+{PRIVACY}
 </div>"""
     return layout("about", f"About | {NAME}", "What MK Times is and how to report a mistake.", body, live)
 
