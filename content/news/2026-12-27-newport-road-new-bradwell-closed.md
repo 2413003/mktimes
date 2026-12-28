@@ -7,11 +7,11 @@ date: 2026-12-27T00:15:00+00:00
 until: 2027-01-24
 format: news
 theme: A long road closure is testing a town's patience
-photo: Clock tower on Newport Road, New Bradwell - geograph.org.uk - 8180077.jpg
-photo_alt: A tall brick clock tower among autumn trees
-caption: The clock tower on Newport Road in October 2025.
-credit: David Howard
-license: CC BY-SA 2.0
+photo: Hammet Street, Taunton (2026) closed for ressurfacing.JPG
+photo_alt: Red barriers across a street of shops, with a sign that says road ahead closed
+caption: A street closed for repairs in Taunton in February 2026.
+credit: Geof Sheppard
+license: CC BY-SA 4.0
 sources: https://www.mkfm.com/news/local-news/fight-to-reopen-milton-keynes-road/ https://www.arrivabus.co.uk/services/ATSE_WV_6 https://www.arrivabus.co.uk/customers-advised-extended-newport-road-closure https://streetguide.co.uk/roadworks/MK197ES
 ---
 Newport Road in New Bradwell will stay closed through Christmas and most of January while Anglian Water repairs a collapsed sewer.
