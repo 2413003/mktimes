@@ -12,7 +12,7 @@ photo_alt: A tall white observation wheel beside a lake, under a pink and purple
 caption: Willen Lake and its big wheel at dawn in March 2022.
 credit: John Chryslar
 license: CC0
-sources: https://www.willenonice.co.uk/ https://www.bletchleypark.org.uk/event/new-years-day/ https://www.bletchleypark.org.uk/event_type/whats-on/ https://mkgallery.org/
+sources: https://www.willenonice.co.uk/ https://www.bletchleypark.org.uk/event/new-years-day/ https://www.bletchleypark.org.uk/event_type/whats-on/ https://www.bletchleypark.org.uk/plan-a-visit/ https://mkgallery.org/
 ---
 You have one more week to skate at Willen Lake. The rink beside the big wheel is open every day until Sunday 3 January, including New Year's Day.
 
@@ -22,5 +22,5 @@ Open skating starts at 11am, or noon on New Year's Day and on Sunday. A quiet se
 
 Two other places to go this week:
 
-- [Bletchley Park](https://www.bletchleypark.org.uk/event/new-years-day/) is open daily, including New Year's Day from 9.30am to 4pm. An adult ticket costs £28.75 and lasts a year. People who live within 10 miles pay half price, and children under eight go free. Until New Year's Eve, the ticket also covers [an event called Meet the Codebreakers](https://www.bletchleypark.org.uk/event_type/whats-on/) and vintage board games.
+- [Bletchley Park](https://www.bletchleypark.org.uk/event/new-years-day/) is open daily, including New Year's Day from 9.30am to 4pm. An adult ticket costs £28.75 and lasts a year. People who live [within 10 miles](https://www.bletchleypark.org.uk/plan-a-visit/) pay half price with photo ID and proof of address. Children under eight go free. Until New Year's Eve, the ticket also covers [an event called Meet the Codebreakers](https://www.bletchleypark.org.uk/event_type/whats-on/) and vintage board games.
 - [MK Gallery](https://mkgallery.org/) is open on Tuesday 29 and Wednesday 30 December, then on Saturday 2 and Sunday 3 January. Its L.S. Lowry exhibition runs until 28 February, and you have to book.

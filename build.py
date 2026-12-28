@@ -50,9 +50,19 @@ def curly(s):
     return "".join(out)
 
 
+PHONE = re.compile(r"\b0(?:\d{4} \d{6}|\d{2,4} \d{3,4} \d{3,4})\b")
+
+
 def inline(s):
-    s = esc(curly(s), quote=False)
-    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{esc(m.group(2))}">{m.group(1)}</a>', s)
+    """[Links](address), and phone numbers that call when they are tapped."""
+    out = []
+    for part in re.split(r"(\[[^\]]+\]\([^)\s]+\))", curly(s)):
+        m = re.fullmatch(r"\[([^\]]+)\]\(([^)\s]+)\)", part)
+        if m:
+            out.append(f'<a href="{esc(m[2])}">{esc(m[1], quote=False)}</a>')
+        else:
+            out.append(PHONE.sub(lambda n: f'<a href="tel:{n[0].replace(" ", "")}">{n[0].replace(" ", "&nbsp;")}</a>', esc(part, quote=False)))
+    return "".join(out)
 
 
 def markdown(src):

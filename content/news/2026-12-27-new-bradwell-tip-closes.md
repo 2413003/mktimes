@@ -27,6 +27,6 @@ The [council's dates](https://www.milton-keynes.gov.uk/news/2026/city-council-op
 
 At Wolverton there are no steps up to the containers, and canopies keep the rain off.
 
-Visits are booked online or in the council's recycling app. The council's online forms were down over Christmas, and [its notice](https://www.milton-keynes.gov.uk/) gives 01908 252570 for recycling centre bookings.
+Visits are booked online or in the council's recycling app. If the council's [online forms are still down](https://www.milton-keynes.gov.uk/), call 01908 252570.
 
 Bleak Hall stays open until a second new centre opens at Snelshall, which is planned for 2028. The two new sites will handle up to 700,000 visits a year, against about 395,000 at the three old ones.

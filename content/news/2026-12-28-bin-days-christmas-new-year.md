@@ -12,7 +12,7 @@ photo_alt: Rows of young Christmas trees on both sides of a wide grass path
 caption: Christmas trees growing near Stoke Goldington in 2018.
 credit: Philip Jeffrey
 license: CC BY-SA 2.0
-sources: https://www.milton-keynes.gov.uk/waste-and-recycling/revised-waste-and-recycling-christmas-collections-202627 https://www.milton-keynes.gov.uk/waste-and-recycling/what-goes-each-binsack https://willen-hospice.org.uk/christmas-tree-collections/
+sources: https://www.milton-keynes.gov.uk/waste-and-recycling/revised-waste-and-recycling-christmas-collections-202627 https://www.milton-keynes.gov.uk/waste-and-recycling/what-goes-each-binsack https://willen-hospice.org.uk/christmas-tree-collections/ https://www.milton-keynes.gov.uk/
 ---
 Your bins will be emptied later than usual until the middle of January, because of the bank holidays. The city council's [new dates](https://www.milton-keynes.gov.uk/waste-and-recycling/revised-waste-and-recycling-christmas-collections-202627) run to Saturday 16 January, and normal days return on Monday 18 January.
 
@@ -30,4 +30,4 @@ A real Christmas tree can go in the green bin or beside it, without its decorati
 
 Willen Hospice will [collect real trees](https://willen-hospice.org.uk/christmas-tree-collections/) from 7 to 9 January, for a suggested donation of £12.50. It covers MK1 to MK19, MK43, MK46, LU7 and NN12. Register online, then leave your tree outside by 8am on Thursday 7 January.
 
-You can also book a slot and take a tree to a tip. [New Bradwell's shuts for good](new-bradwell-tip-closes) on Friday 8 January.
+You can also take a tree to a tip, but you need to book a slot. If the council's [online forms are still down](https://www.milton-keynes.gov.uk/), call 01908 252570. [New Bradwell's tip shuts for good](new-bradwell-tip-closes) on Friday 8 January.
