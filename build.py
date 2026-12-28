@@ -266,7 +266,7 @@ def about(live):
 {contact}<h2>Photos</h2>
 <p>Photos come from Wikimedia Commons, credited under each one. They show the place or thing, not always on the day.</p>
 <h2>Privacy</h2>
-<p>This site has no cookies, adverts or tracking. It is hosted by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, which logs visitors’ IP addresses for security.</p>
+<p>This site has no cookies, adverts or tracking.</p>
 </div>"""
     return layout("about", f"About | {NAME}", "What MK Times is and how to report a mistake.", body, live)
 
