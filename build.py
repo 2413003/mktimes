@@ -108,10 +108,16 @@ def load():
 
 
 # ---------- pieces ----------
+def shot(a, end=".jpg"):
+    """Where a story's photo is. The address changes when the photo does, so nobody is shown the old one."""
+    path = f"assets/photos/{a['slug']}{end}"
+    return f"{path}?v={hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:6]}"
+
+
 def photo(a, p, sizes, first=False):
-    src = f"{p}assets/photos/{a['slug']}"
+    small, large = p + shot(a, "-640.jpg"), p + shot(a)
     load_as = 'fetchpriority="high"' if first else 'loading="lazy"'
-    return (f'<div class="ph"><img src="{src}-640.jpg" srcset="{src}-640.jpg 640w, {src}.jpg 1280w" sizes="{sizes}" '
+    return (f'<div class="ph"><img src="{small}" srcset="{small} 640w, {large} 1280w" sizes="{sizes}" '
             f'width="1280" height="853" alt="{esc(a["photo_alt"])}" {load_as} decoding="async"></div>')
 
 
@@ -228,7 +234,7 @@ def story(a, stories, live):
     p, url = "../", f"{SITE_URL}/{a['path']}"
     same = [x for x in stories if x is not a and x["section"] == a["section"]][:2]
     others = (same + [x for x in stories if x is not a and x not in same])[:4]
-    image = f"{SITE_URL}/assets/photos/{a['slug']}.jpg"
+    image = f"{SITE_URL}/{shot(a)}"
     when = a["dt"].astimezone(LONDON)
     updated = ""
     if a.get("updated"):
@@ -279,7 +285,7 @@ def about(live):
 def feed(stories):
     items = "".join(f"<item><title>{esc(a['title'])}</title><link>{SITE_URL}/{a['path']}</link><guid>{SITE_URL}/{a['path']}</guid>"
                     f"<pubDate>{email.utils.format_datetime(a['dt'])}</pubDate><category>{esc(SECTIONS[a['section']])}</category>"
-                    f"<description>{esc(a['summary'])}</description><media:content url=\"{SITE_URL}/assets/photos/{a['slug']}.jpg\" "
+                    f"<description>{esc(a['summary'])}</description><media:content url=\"{SITE_URL}/{shot(a)}\" "
                     f"medium=\"image\" type=\"image/jpeg\" width=\"1280\" height=\"853\"/></item>\n" for a in stories[:30])
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" '
             f'xmlns:media="http://search.yahoo.com/mrss/"><channel>\n<title>{NAME}</title><link>{SITE_URL}/</link>'

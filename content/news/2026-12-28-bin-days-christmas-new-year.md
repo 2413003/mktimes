@@ -7,11 +7,11 @@ date: 2026-12-28T06:18:00+00:00
 until: 2027-01-16
 format: guide
 theme: Which bin goes out, and when, after the bank holidays
-photo: Stokelodge Christmas tree farm - geograph.org.uk - 6004106.jpg
-photo_alt: Rows of young Christmas trees on both sides of a wide grass path
-caption: Christmas trees growing near Stoke Goldington in 2018.
-credit: Philip Jeffrey
-license: CC BY-SA 2.0
+photo: Bins in West Bridgford - 2 October 2025.jpg
+photo_alt: Seven grey wheelie bins on the pavement in front of a hedge
+caption: Bins out for collection in West Bridgford, Nottinghamshire.
+credit: Aethonatic
+license: CC0
 sources: https://www.milton-keynes.gov.uk/waste-and-recycling/revised-waste-and-recycling-christmas-collections-202627 https://www.milton-keynes.gov.uk/waste-and-recycling/what-goes-each-binsack https://willen-hospice.org.uk/christmas-tree-collections/ https://www.milton-keynes.gov.uk/
 ---
 Your bins will be emptied later than usual until the middle of January, because of the bank holidays. The city council's [new dates](https://www.milton-keynes.gov.uk/waste-and-recycling/revised-waste-and-recycling-christmas-collections-202627) run to Saturday 16 January, and normal days return on Monday 18 January.
