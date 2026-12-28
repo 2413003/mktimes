@@ -122,6 +122,12 @@ If a published story turns out to be wrong, put it right at once. Correct the te
 
 Read this first. If something here would have saved you time or a mistake, improve it: fifteen lines at most, newest first.
 
+- MKFM's local news page lists about 100 headlines with their addresses in one read. It is the quickest look at what is around; then find the first source.
+- National Rail, Network Rail and London Northwestern open with WebFetch, several pages to one helper. Files to download, such as timetables, ask for an approval: leave them.
+- The shell opens the council, Bletchley Park, MK Gallery, Willen Hospice and Willen on Ice, so read those there.
+- Look for strikes and National Rail's page on the week's works before any story about trains.
+- Bins here: red lids are paper and cardboard, blue lids are plastic, metal and glass.
+- Some sessions have no cloud browser. Photos can take a minute each, so start `photo.py get` in the background while you write; `search` may not finish.
 - arrivabus.co.uk, mkuh.nhs.uk, thestreetlink.org.uk and Parliament's website open in the cloud browser, not from the shell. `leads.py` reads Parliament's answers another way.
 - Arriva's news page often has route changes that no newsroom has reported.
 - A council page can be taken down after a search has found it. Open every link you use.
