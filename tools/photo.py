@@ -3,9 +3,10 @@
 
     python3 tools/photo.py find bletchley station     look in the index of Milton Keynes photos (tools/photos.json)
     python3 tools/photo.py search cereal bowl         look on Wikimedia Commons itself, for anything the index lacks
+    python3 tools/photo.py category Wheelie bins in England     a Commons category and those just below it, newest first
     python3 tools/photo.py get my-story-slug "File name.jpg" [--x 50] [--y 50] [--zoom 1]
 
-find and search print the matches and save a numbered contact sheet to /tmp/mktimes-photos.jpg. Look at it.
+find, search and category print the matches and save a numbered contact sheet to /tmp/mktimes-photos.jpg. Look at it.
 get saves the photo for the story, cropped to 3:2 (x and y say which part to keep, 0 to 100), and prints the
 lines for the story's front matter. Wikimedia often makes shared addresses wait, so commands can take minutes.
 """
@@ -28,6 +29,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "tools" / "photos.json"
 SHEET = "/tmp/mktimes-photos.jpg"
 CACHE = pathlib.Path("/tmp/mktimes-cache")  # photos already downloaded in this session
+COMMONS = "https://commons.wikimedia.org/w/api.php?"
 AGENT = {"User-Agent": "MKTimes/1.0 (https://mktimes.co.uk; news photos)"}
 FREE = {"CC0", "Public domain"} | {f"{k} {v}" for k in ("CC BY", "CC BY-SA") for v in ("2.0", "2.5", "3.0", "4.0")}
 
@@ -60,7 +62,7 @@ def api(**query):
     query.update(action="query", format="json", formatversion=2, prop="imageinfo", iiprop="size|mime|extmetadata",
                  iiextmetadatafilter="LicenseShortName|Artist|ImageDescription|DateTimeOriginal")
     for _ in range(8):
-        data = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(query)))
+        data = json.loads(fetch(COMMONS + urllib.parse.urlencode(query)))
         if "error" not in data:
             return data.get("query", {}).get("pages", [])
         time.sleep(15)
@@ -153,13 +155,31 @@ def search(words, n):
     show([(p["title"][5:], e) for p in pages if (e := usable(p))][:n])
 
 
+def category(words, n):
+    name, found = " ".join(words), {}
+    top = "Category:" + name
+    below = [p["title"] for p in api(generator="categorymembers", gcmtitle=top, gcmtype="subcat", gcmlimit=50)]
+    for c in [top] + below:
+        for p in api(generator="categorymembers", gcmtitle=c, gcmtype="file", gcmlimit=50, gcmsort="timestamp", gcmdir="desc"):
+            if e := usable(p):
+                found[p["title"][5:]] = e
+    if not found:
+        like = json.loads(fetch(COMMONS + urllib.parse.urlencode({"action": "query", "format": "json", "formatversion": 2,
+                                "list": "allcategories", "acprefix": name, "acmin": 1, "aclimit": 60})))["query"]["allcategories"]
+        raise SystemExit("\n   ".join(["Nothing usable there. Categories that start like that:"] + [c["category"] for c in like])
+                         if like else "Nothing found. Try other words.")
+    year = lambda e: (re.findall(r"(?:19|20)\d\d", e["date"]) or ["2005"])[0]
+    show(sorted(found.items(), key=lambda x: (year(x[1]), x[1]["w"]), reverse=True)[:n])
+
+
 def get(slug, name, x, y, zoom):
     name = name.removeprefix("File:").replace("_", " ")
     index = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else {}
     p = index.get(name) or next((e for page in api(titles="File:" + name) if (e := usable(page))), None)
     if not p:
         raise SystemExit("That file is missing, too small, or not under a licence the site can use.")
-    im = Image.open(io.BytesIO(fetch(thumb(name, 1920 if p["w"] > 1500 else 1280))))  # Wikimedia refuses full-size originals
+    sizes = [s for s in (1280, 1920, 3840) if s < p["w"]] or [960]  # the sizes Wikimedia makes; it refuses originals
+    im = Image.open(io.BytesIO(fetch(thumb(name, next((s for s in sizes if s >= 1500 * zoom), sizes[-1])))))
     im = ImageOps.exif_transpose(im).convert("RGB")
     w = min(im.width, im.height * 1.5) / zoom
     left, top = (im.width - w) * x / 100, (im.height - w / 1.5) * y / 100
@@ -177,7 +197,7 @@ def get(slug, name, x, y, zoom):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("do", choices=("find", "search", "get"))
+    ap.add_argument("do", choices=("find", "search", "category", "get"))
     ap.add_argument("words", nargs="+")
     ap.add_argument("-n", type=int, default=12, help="how many to show")
     ap.add_argument("--x", type=float, default=50)
@@ -189,4 +209,4 @@ if __name__ == "__main__":
             sys.exit('Usage: photo.py get my-story-slug "File name.jpg"')
         get(*a.words, a.x, a.y, a.zoom)
     else:
-        (find if a.do == "find" else search)(a.words, a.n)
+        {"find": find, "search": search, "category": category}[a.do](a.words, a.n)

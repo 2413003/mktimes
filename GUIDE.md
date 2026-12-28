@@ -68,11 +68,11 @@ date: 2026-12-27T06:10:00+00:00
 until: 2027-01-31
 format: guide
 theme: Two old tips are being replaced by one bigger site
-photo: Bradwell Windmill - geograph.org.uk - 5784805.jpg
-photo_alt: An old brick windmill with white sails in a meadow of buttercups
-caption: The windmill at New Bradwell.
-credit: Philip Jeffrey
-license: CC BY-SA 2.0
+photo: Waste containers in Hertfordshire.jpg
+photo_alt: Large open containers of wood and cardboard under a canopy, with bin lorries behind
+caption: A recycling centre in Hertfordshire.
+credit: Alex Chan
+license: CC BY 2.0
 sources: https://… https://…
 ---
 ```
@@ -99,15 +99,20 @@ Then read it as the reader would. Cut every sentence they wouldn't miss.
 
 ## 5. Add a photo
 
-A photo of the real place or thing, taken in Milton Keynes if possible. `python3 -B tools/photo.py find new bradwell windmill` looks through free local photos and makes a contact sheet; look at it. `search` looks through all of Wikimedia Commons. `get` crops the photo and prints its credit. Look at the crop.
+The photo shows what the headline is about. Cover the words: would a reader still guess the story? Bin days need wheelie bins, not the Christmas trees mentioned further down. A tip that closes needs a tip, not the windmill down the road.
 
-- Never a photo that could mislead: another place, an old state of something the story says has changed, or faces of people who have nothing to do with it.
+1. Look in Milton Keynes first. `python3 -B tools/photo.py find bletchley station` searches free local photos.
+2. If it isn't there, show the same ordinary thing somewhere else in Britain and say where in the caption: "A recycling centre in Hertfordshire." `category Wheelie bins in England` lists a category of Wikimedia Commons; `search` covers all of Commons but is often busy.
+3. Look at the contact sheet and choose. `get` crops the photo and prints its credit. Look at the crop.
+
+- Never a view of the city because nothing else turned up. Think of another object in the story instead.
+- Never a photo that could mislead: another place passed off as this one, an old state of something that has changed, another organisation's sign, or faces of people who have nothing to do with it.
 - Say when it was taken if it matters: "Stadium MK before a match in 2019."
 - No photo twice within 60 days. Only photos that `photo.py` accepts, because their licences allow it.
 
 ## 6. Check it and publish
 
-1. `python3 -B tools/check.py` reads today's stories, tries their links and opens the pages in Chrome. Fix everything it says, and look at the phone pictures of each story and the front page.
+1. `python3 -B tools/check.py` reads today's stories, tries their links and opens the pages in Chrome. Fix everything it says, and look at the phone pictures of each story and the front page. Change any photo that doesn't fit its headline.
 2. Read each story once more as someone who hopes to catch it out. Compare every fact and quotation with its source again.
 3. Update `content/diary.md`: add dates and ideas you came across, delete what is used or past.
 4. `git add -A`, commit as "Add stories: …" and `git -c push.negotiate=true push origin HEAD:main`. If the push is refused, fetch, put your changes on top of the new `main`, run the check again and push. Never force it.
@@ -128,7 +133,7 @@ Read this first. If something here would have saved you time or a mistake, impro
 - The shell opens the council, Bletchley Park, MK Gallery, Willen Hospice and Willen on Ice, so read those there.
 - Look for strikes and National Rail's page on the week's works before any story about trains.
 - Bins here: red lids are paper and cardboard, blue lids are plastic, metal and glass.
-- Some sessions have no cloud browser. Photos can take a minute each, so start `photo.py get` in the background while you write; `search` may not finish.
+- Some sessions have no cloud browser. Photos can take a minute each, so start `photo.py get` in the background while you write. When `search` is busy, `category` still works.
 - arrivabus.co.uk, mkuh.nhs.uk, thestreetlink.org.uk and Parliament's website open in the cloud browser, not from the shell. `leads.py` reads Parliament's answers another way.
 - Arriva's news page often has route changes that no newsroom has reported.
 - A council page can be taken down after a search has found it. Open every link you use.
