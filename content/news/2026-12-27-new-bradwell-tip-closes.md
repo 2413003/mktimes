@@ -7,11 +7,11 @@ date: 2026-12-27T00:16:00+00:00
 until: 2027-01-31
 format: guide
 theme: Two old tips are being replaced by one bigger site
-photo: Bradwell Windmill - geograph.org.uk - 5784805.jpg
-photo_alt: An old brick windmill with white sails in a meadow of buttercups
-caption: The windmill at New Bradwell.
-credit: Philip Jeffrey
-license: CC BY-SA 2.0
+photo: Waste containers in Hertfordshire.jpg
+photo_alt: Large open containers of wood and cardboard under a canopy, with bin lorries behind
+caption: A recycling centre in Hertfordshire.
+credit: Alex Chan
+license: CC BY 2.0
 sources: https://www.milton-keynes.gov.uk/news/2026/city-council-open-first-new-reuse-recycling-centre-45-years https://www.milton-keynes.gov.uk/
 ---
 Two of Milton Keynes' three tips close in January. A larger one in Wolverton replaces them, the first new site in 45 years.

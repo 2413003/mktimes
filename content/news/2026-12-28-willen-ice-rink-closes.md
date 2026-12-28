@@ -7,11 +7,11 @@ date: 2026-12-28T06:16:00+00:00
 until: 2027-01-03
 format: news
 theme: The last week of the holidays, on the ice or with the codebreakers
-photo: Willen Lake South at dawn facing city.jpg
-photo_alt: A tall white observation wheel beside a lake, under a pink and purple sky
-caption: Willen Lake and its big wheel at dawn in March 2022.
-credit: John Chryslar
-license: CC0
+photo: Skate in Bath - geograph.org.uk - 7676514.jpg
+photo_alt: People skating on an outdoor rink at night, under strings of lights
+caption: Skating at a rink in Bath in December 2023.
+credit: Neil Owen
+license: CC BY-SA 2.0
 sources: https://www.willenonice.co.uk/ https://www.bletchleypark.org.uk/event/new-years-day/ https://www.bletchleypark.org.uk/event_type/whats-on/ https://www.bletchleypark.org.uk/plan-a-visit/ https://mkgallery.org/
 ---
 You have one more week to skate at Willen Lake. The rink beside the big wheel is open every day until Sunday 3 January, including New Year's Day.
