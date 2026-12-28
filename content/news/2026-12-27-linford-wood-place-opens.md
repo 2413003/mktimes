@@ -6,12 +6,12 @@ label: Linford Wood
 date: 2026-12-27T00:09:00+00:00
 format: news
 theme: Families helped design the place their relatives use
-photo: Path through Linford Wood - geograph.org.uk - 2910995.jpg
-photo_alt: A path curves past a wooden bench between trees
-caption: Linford Wood, next to the new centre.
-credit: Philip Jeffrey
+photo: Vehicular access to Tower Drive Day Centre, Neath Hill - geograph.org.uk - 8207615.jpg
+photo_alt: Low brick buildings behind a sign that says Tower Drive Day Centre
+caption: Tower Drive in Neath Hill, one of three older sites it replaces.
+credit: Richard Vince
 license: CC BY-SA 2.0
-sources: https://www.milton-keynes.gov.uk/news/2026/landmark-moment-doors-open-major-new-care-centre-designed-families https://www.milton-keynes.gov.uk/news/2026/solid-progress-being-made-70-action-council-plan
+sources: https://www.milton-keynes.gov.uk/news/2026/landmark-moment-doors-open-major-new-care-centre-designed-families https://www.milton-keynes.gov.uk/news/2026/solid-progress-being-made-70-action-council-plan https://milton-keynes.moderngov.co.uk/documents/s23862/Procurement%20of%20Works%20for%20the%20Integrated%20Care%20Hub%20at%20Linford%20Wood%20Place%2018032025%20Delegated%20Decisio.pdf
 ---
 A new centre for adults with complex disabilities [has opened](https://www.milton-keynes.gov.uk/news/2026/landmark-moment-doors-open-major-new-care-centre-designed-families) beside the woods at Linford Wood.
 

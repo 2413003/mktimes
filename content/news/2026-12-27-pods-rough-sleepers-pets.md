@@ -6,11 +6,11 @@ label: Homelessness
 date: 2026-12-27T00:12:00+00:00
 format: news
 theme: Letting pets and partners in removes a reason to stay outside
-photo: MK Skyline at dawn.jpg
-photo_alt: Blocks of flats lit up under a dark blue sky
-caption: The city centre in 2020.
-credit: John Chryslar
-license: CC0
+photo: This dog is "comfy"- 2013-12-27 10-51.jpg
+photo_alt: A dog asleep, curled up in a soft round bed
+caption: Pets can stay in the pods too (stock photo).
+credit: Austurges
+license: CC BY-SA 3.0
 sources: https://www.milton-keynes.gov.uk/news/2026/new-pods-now-open-people-sleeping-rough https://www.mkfm.com/news/local-news/opened-today-pet-friendly-rough-sleeping-pods/
 ---
 Twenty small en-suite rooms for people sleeping rough [opened on 18 December](https://www.milton-keynes.gov.uk/news/2026/new-pods-now-open-people-sleeping-rough) at Saxon Court, on the corner of Avebury Boulevard and Saxon Gate.
