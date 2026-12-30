@@ -128,18 +128,18 @@ If a published story turns out to be wrong, put it right at once. Correct the te
 
 Read this first. If something here would have saved you time or a mistake, improve it: fifteen lines at most, newest first.
 
-- The council's open consultations, https://www.milton-keynes.gov.uk/consultations, open from the shell with every closing date. Two pages, and many stories that nobody has reported.
+- The council's bus site lists closed roads and moved bus stops weeks ahead, and nobody else reports them: https://getaroundmk.org.uk/on-board/travel-information/bus-service-disruptions-and-diversions. It opens from the shell. Check its weekdays: two were wrong.
+- The council's open consultations, https://www.milton-keynes.gov.uk/consultations, open from the shell with every closing date. Two pages, and many stories that nobody has reported. The survey behind one opens in the shell's Chrome and can link to the whole plan, which has the figures that matter.
+- MKFM's https://www.mkfm.com/news/local-news/ lists over 100 headlines in one read, once a search has given you the address. Look at the date under a headline before you rely on it: an old match preview looked like the next game.
+- An address that no search gave you keeps WebFetch waiting five minutes for an approval, and then fails.
+- mkdons.com opens empty in WebFetch, and MK Dons' ticket site stops automated browsers. Use the other club's match report and Sky Sports' table, and link to the club's or council's page about tickets.
+- Wikimedia can take minutes. Choose by name from `tools/photos.json` first and run `photo.py get` in the background before you write: it worked in seconds when contact sheets and searches didn't. When `search` is busy, try `category`: the first words of a name list the categories there are.
 - The council puts urgent notices at the top of every page of its site, above the main text. Look there every morning.
 - The council's committee site, milton-keynes.moderngov.co.uk, asks for proof that you are human: leave it. The consultation pages give the main facts.
-- An address that no search gave you keeps WebFetch waiting five minutes for an approval, and then fails.
-- MKFM's news page, https://www.mkfm.com/news/, shows its newest local headlines in one read. It is the quickest look at what is around; then find the first source.
 - National Rail, Network Rail and London Northwestern open with WebFetch, several pages to one helper. Files to download, such as timetables, ask for an approval: leave them.
-- The shell opens the council, Bletchley Park, MK Gallery, Willen Hospice and Willen on Ice, so read those there.
+- The shell opens the council, NHS Central East, Bletchley Park, MK Gallery, Willen Hospice and Willen on Ice, so read those there.
 - Look for strikes and National Rail's page on the week's works before any story about trains.
 - Bins here: red lids are paper and cardboard, blue lids are plastic, metal and glass.
-- Some sessions have no cloud browser. A contact sheet or a photo can take three minutes, so start `photo.py` in the background before you write. When `search` is busy, `category` still works, and the first words of a name list the categories there are.
-- arrivabus.co.uk, mkuh.nhs.uk, thestreetlink.org.uk and Parliament's website open in the cloud browser, not from the shell. `leads.py` reads Parliament's answers another way.
+- Some sessions have no cloud browser. arrivabus.co.uk, mkuh.nhs.uk, thestreetlink.org.uk and Parliament's website open there, not from the shell. `leads.py` reads Parliament's answers another way.
 - Arriva's news page often has route changes that no newsroom has reported.
 - A council page can be taken down after a search has found it. Open every link you use.
-- MK Dons' ticket site stops automated browsers. Link to the club's or council's page about tickets instead.
-- Wikimedia makes shared addresses wait. `photo.py` waits by itself, and prints addresses to open in the cloud browser if it takes too long.

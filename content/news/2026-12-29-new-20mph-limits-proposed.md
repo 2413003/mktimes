@@ -4,6 +4,7 @@ summary: You have until Friday 8 January to comment on nine plans, including new
 section: travel
 label: Speed limits
 date: 2026-12-29T06:11:00+00:00
+updated: 2026-12-30T06:20:00+00:00
 until: 2027-01-08
 format: guide
 theme: Nine places where drivers may have to slow down
@@ -35,4 +36,4 @@ Four more plans cover faster roads:
 
 The pages don't say what those limits are now, or when the council will decide.
 
-To comment, open the page for your area and follow its link to a short form. Most of the council's [other online forms are down](council-online-forms-down), but these are on a separate website. You can also email highway.consultations@milton-keynes.gov.uk or call 01908 253817.
+To comment, open the page for your area and follow its link to a short form. You can also email highway.consultations@milton-keynes.gov.uk or call 01908 253817.

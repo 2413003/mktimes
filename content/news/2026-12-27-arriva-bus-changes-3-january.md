@@ -4,6 +4,7 @@ summary: The Loop ends, the X2 and X3 stop using Bletchley bus station, and many
 section: travel
 label: Buses
 date: 2026-12-27T00:19:30+00:00
+updated: 2026-12-30T06:20:00+00:00
 until: 2027-01-17
 format: guide
 theme: Check your bus before you go back to work
@@ -12,7 +13,7 @@ photo_alt: A purple and blue Arriva single-decker bus in front of the glass stat
 caption: An Arriva bus outside Milton Keynes Central in 2018.
 credit: Motacilla
 license: CC BY-SA 4.0
-sources: https://www.arrivabus.co.uk/mkjan27 https://images-arrivauk.passenger-website.com/downloads/Milton-Keynes-network-map-web.pdf https://www.arrivabus.co.uk/customers-advised-extended-newport-road-closure
+sources: https://www.arrivabus.co.uk/mkjan27 https://images-arrivauk.passenger-website.com/downloads/Milton-Keynes-network-map-web.pdf https://www.arrivabus.co.uk/customers-advised-extended-newport-road-closure https://getaroundmk.org.uk/on-board/travel-information/bus-service-disruptions-and-diversions
 ---
 Arriva's Milton Keynes buses get new timetables on Sunday 3 January, and some take a different route. The company says the changes will help buses run on time.
 
@@ -25,6 +26,10 @@ Arriva's Milton Keynes buses get new timetables on Sunday 3 January, and some ta
 
 The 4, 5, X1 and X14 have new times. The 7 and X6 change a little at school times.
 
-At Milton Keynes Central, the 7 now leaves from stand Z5, and the X6 and X14 from Z1.
+At Milton Keynes Central, the 7 now leaves from stand Z5, and the X6 and X14 from Z1. On Monday 4 January the bus station outside closes until late March for work on its stops, and Z1 to Z6 [move to Elder Gate](https://getaroundmk.org.uk/on-board/travel-information/bus-service-disruptions-and-diversions).
+
+In Bletchley, the 3 and 4 will start and finish at the railway station while part of Buckingham Road is closed for roadworks, from Sunday 3 January.
 
 Arriva has [a map of the new network](https://images-arrivauk.passenger-website.com/downloads/Milton-Keynes-network-map-web.pdf). The 5 and 7 also [stay on diversion](newport-road-new-bradwell-closed) in New Bradwell until at least 24 January.
+
+Updated on 30 December to add the closures at Milton Keynes Central and on Buckingham Road.
