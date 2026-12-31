@@ -128,18 +128,18 @@ If a published story turns out to be wrong, put it right at once. Correct the te
 
 Read this first. If something here would have saved you time or a mistake, improve it: fifteen lines at most, newest first.
 
+- The Met Office opens from the shell: look every winter morning. Warnings that name Milton Keynes: https://www.metoffice.gov.uk/public/data/PWSCache/WarningsRSS/Region/se. Their full wording, with how likely and how deep: https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings. The city's forecast, hour by hour: https://weather.metoffice.gov.uk/forecast/gcr2nc3b7.
+- GOV.UK opens from the shell too, and its search shows what came out overnight: https://www.gov.uk/api/search.json?order=-public_timestamp&q= and your words. The New Year and birthday honours come as a file that gives everyone's home town.
 - The council's bus site lists closed roads and moved bus stops weeks ahead, and nobody else reports them: https://getaroundmk.org.uk/on-board/travel-information/bus-service-disruptions-and-diversions. It opens from the shell. Check its weekdays: two were wrong.
 - The council's open consultations, https://www.milton-keynes.gov.uk/consultations, open from the shell with every closing date. Two pages, and many stories that nobody has reported. The survey behind one opens in the shell's Chrome and can link to the whole plan, which has the figures that matter.
 - MKFM's https://www.mkfm.com/news/local-news/ lists over 100 headlines in one read, once a search has given you the address. Look at the date under a headline before you rely on it: an old match preview looked like the next game.
-- An address that no search gave you keeps WebFetch waiting five minutes for an approval, and then fails.
 - mkdons.com opens empty in WebFetch, and MK Dons' ticket site stops automated browsers. Use the other club's match report and Sky Sports' table, and link to the club's or council's page about tickets.
-- Wikimedia can take minutes. Choose by name from `tools/photos.json` first and run `photo.py get` in the background before you write: it worked in seconds when contact sheets and searches didn't. When `search` is busy, try `category`: the first words of a name list the categories there are.
+- Wikimedia can take minutes. Choose by name from `tools/photos.json` first and run `photo.py get` in the background before you write: it worked in seconds when contact sheets and searches didn't. When `search` is busy, try `category`: the first words of a name list the categories there are. Credit a museum's photo to the museum, not to the maker that `get` prints.
 - The council puts urgent notices at the top of every page of its site, above the main text. Look there every morning.
-- The council's committee site, milton-keynes.moderngov.co.uk, asks for proof that you are human: leave it. The consultation pages give the main facts.
+- The council's committee site, milton-keynes.moderngov.co.uk, asks for proof that you are human, and so does england.nhs.uk: leave them. The consultation pages give the main facts.
 - National Rail, Network Rail and London Northwestern open with WebFetch, several pages to one helper. Files to download, such as timetables, ask for an approval: leave them.
 - The shell opens the council, NHS Central East, Bletchley Park, MK Gallery, Willen Hospice and Willen on Ice, so read those there.
 - Look for strikes and National Rail's page on the week's works before any story about trains.
 - Bins here: red lids are paper and cardboard, blue lids are plastic, metal and glass.
-- Some sessions have no cloud browser. arrivabus.co.uk, mkuh.nhs.uk, thestreetlink.org.uk and Parliament's website open there, not from the shell. `leads.py` reads Parliament's answers another way.
+- Some sessions have no cloud browser, and no add_repo because the repository is already there. arrivabus.co.uk, mkuh.nhs.uk, thestreetlink.org.uk and Parliament's website open there, not from the shell. `leads.py` reads Parliament's answers another way.
 - Arriva's news page often has route changes that no newsroom has reported.
-- A council page can be taken down after a search has found it. Open every link you use.
